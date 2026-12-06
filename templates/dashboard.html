@@ -1,0 +1,132 @@
+{# Main page after login #}
+{% extends "base.html" %}
+{% block content %}
+{# Icon for each category #}
+{% set icons = {
+"Food": "bi-cup-hot",
+"Travel": "bi-airplane",
+"Bills": "bi-receipt",
+"Shopping": "bi-bag",
+"Health": "bi-heart-pulse",
+"Education": "bi-book",
+"Entertainment": "bi-controller",
+"Other": "bi-three-dots"
+} %}
+
+{# Friendly greeting and motivation #}
+<div class="mb-4">
+<h3 class="fw-bold">Hello, {{ current_user.username }} 👋</h3>
+<p class="text-muted mb-0">Small savings today build big dreams tomorrow. Keep tracking! 🌟</p>
+</div>
+
+{# Three colorful summary cards #}
+<div class="row mb-2">
+<div class="col-md-4 mb-3">
+<div class="stat-card stat-purple">
+<i class="bi bi-wallet2"></i>
+<div><small>Total Spending</small><h3>₹{{ "%.2f"|format(total) }}</h3></div>
+</div>
+</div>
+<div class="col-md-4 mb-3">
+<div class="stat-card stat-orange">
+<i class="bi bi-calendar-month"></i>
+<div><small>This Month</small><h3>₹{{ "%.2f"|format(month_total) }}</h3></div>
+</div>
+</div>
+<div class="col-md-4 mb-3">
+<div class="stat-card stat-teal">
+<i class="bi bi-list-check"></i>
+<div><small>Total Entries</small><h3>{{ expenses|length }}</h3></div>
+</div>
+</div>
+</div>
+
+<div class="row">
+{# Left side: category-wise chart #}
+<div class="col-lg-5 mb-4">
+<div class="card-soft p-4">
+<h6 class="fw-bold mb-3"><i class="bi bi-pie-chart-fill text-primary"></i> This Month by Category</h6>
+{% if values %}
+<canvas id="chart"></canvas>
+{% else %}
+<div class="text-center text-muted py-4">
+<i class="bi bi-emoji-smile fs-1"></i>
+<p class="mb-0 mt-2">No expenses this month yet.</p>
+</div>
+{% endif %}
+</div>
+</div>
+
+{# Right side: table of all expenses #}
+<div class="col-lg-7 mb-4">
+<div class="card-soft p-4">
+<div class="d-flex justify-content-between align-items-center mb-3">
+<h6 class="fw-bold mb-0"><i class="bi bi-journal-text text-success"></i> All Expenses</h6>
+<a href="{{ url_for('add_expense') }}" class="btn btn-gradient btn-sm"><i class="bi bi-plus-circle"></i> Add Expense</a>
+</div>
+<div class="table-responsive">
+<table class="table align-middle">
+<thead>
+<tr><th>Date</th><th>Category</th><th>Note</th><th>Amount</th><th></th></tr>
+</thead>
+<tbody>
+{# One table row for each expense #}
+{% for e in expenses %}
+<tr>
+<td>{{ e.date }}</td>
+<td><span class="cat-badge cat-{{ e.category }}"><i class="bi {{ icons[e.category] }}"></i> {{ e.category }}</span></td>
+<td>{{ e.note }}</td>
+<td class="fw-semibold">₹{{ "%.2f"|format(e.amount) }}</td>
+<td class="text-end">
+<a href="{{ url_for('edit_expense', expense_id=e.id) }}" class="btn btn-outline-primary btn-sm rounded-pill"><i class="bi bi-pencil"></i></a>
+{# Delete uses a small form with POST and asks for confirmation first #}
+<form method="post" action="{{ url_for('delete_expense', expense_id=e.id) }}" class="d-inline" onsubmit="return confirm('Delete this expense?');">
+<button class="btn btn-outline-danger btn-sm rounded-pill"><i class="bi bi-trash"></i></button>
+</form>
+</td>
+</tr>
+{# Shown when the user has no expenses yet #}
+{% else %}
+<tr><td colspan="5" class="text-center text-muted py-4">No expenses yet. Click "Add Expense" to start! 🎯</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+
+{# Draw the colorful doughnut chart using Chart.js, only when there is data #}
+{% if values %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+const colors = {
+"Food": "#ff7a59",
+"Travel": "#0984e3",
+"Bills": "#6c5ce7",
+"Shopping": "#fd79a8",
+"Health": "#00b894",
+"Education": "#fdcb6e",
+"Entertainment": "#e84393",
+"Other": "#636e72"
+};
+const labels = {{ labels|tojson }};
+new Chart(document.getElementById("chart"), {
+type: "doughnut",
+data: {
+labels: labels,
+datasets: [{
+data: {{ values|tojson }},
+backgroundColor: labels.map(function (l) { return colors[l]; }),
+borderWidth: 3,
+borderColor: "#ffffff"
+}]
+},
+options: {
+cutout: "60%",
+plugins: { legend: { position: "bottom" } }
+}
+});
+</script>
+{% endif %}
+{% endblock %}

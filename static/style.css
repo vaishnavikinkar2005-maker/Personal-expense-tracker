@@ -1,0 +1,164 @@
+/* Color palette used across the whole project */
+:root {
+  --purple: #6c5ce7;
+  --teal: #00b894;
+  --orange: #ff7a59;
+  --pink: #fd79a8;
+  --blue: #0984e3;
+}
+
+/* Soft colorful background and friendly font */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f5f3ff 0%, #e8f9f5 50%, #fff4ec 100%);
+  min-height: 100vh;
+  background-attachment: fixed;
+}
+
+/* Gradient navigation bar */
+.navbar-custom {
+  background: linear-gradient(90deg, var(--purple), var(--teal));
+  box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+}
+
+.navbar-custom .navbar-brand {
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+/* Rounded white cards with soft shadow */
+.card-soft {
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(108, 92, 231, 0.12);
+}
+
+/* Gradient button used for main actions */
+.btn-gradient {
+  background: linear-gradient(90deg, var(--purple), var(--teal));
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-gradient:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(108, 92, 231, 0.35);
+}
+
+/* Rounded input boxes */
+.form-control,
+.form-select {
+  border-radius: 12px;
+  padding: 10px 14px;
+  border: 2px solid #ece9ff;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 0.2rem rgba(108, 92, 231, 0.15);
+}
+
+/* Left colorful panel on login and register pages */
+.auth-left {
+  background: linear-gradient(160deg, var(--purple), var(--blue) 60%, var(--teal));
+  color: #fff;
+  border-radius: 20px 0 0 20px;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.auth-left img {
+  max-width: 100%;
+  width: 300px;
+}
+
+.auth-left h3 {
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+/* Statistic cards on the dashboard */
+.stat-card {
+  border-radius: 20px;
+  color: #fff;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-card i {
+  font-size: 2.2rem;
+  background: rgba(255, 255, 255, 0.25);
+  padding: 12px 16px;
+  border-radius: 16px;
+}
+
+.stat-card h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.stat-card small {
+  opacity: 0.9;
+}
+
+.stat-purple { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+.stat-orange { background: linear-gradient(135deg, #ff7a59, #fdcb6e); }
+.stat-teal { background: linear-gradient(135deg, #00b894, #55efc4); }
+
+/* Colored category badges */
+.cat-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cat-Food { background: #fff0eb; color: #e8590c; }
+.cat-Travel { background: #e7f5ff; color: #0984e3; }
+.cat-Bills { background: #efecff; color: #6c5ce7; }
+.cat-Shopping { background: #ffe8f1; color: #e84393; }
+.cat-Health { background: #e3fcf3; color: #00a37a; }
+.cat-Education { background: #fff8e1; color: #d68910; }
+.cat-Entertainment { background: #fde8f7; color: #c2185b; }
+.cat-Other { background: #eceff1; color: #546e7a; }
+
+/* Table styling */
+.table > :not(caption) > * > * {
+  border-bottom-color: #f1efff;
+}
+
+.table thead th {
+  color: #8a84b8;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+/* Footer text */
+.footer-text {
+  text-align: center;
+  color: #8a84b8;
+  padding: 25px 0;
+  font-size: 0.9rem;
+}
